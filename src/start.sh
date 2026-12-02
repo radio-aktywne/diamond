@@ -28,7 +28,7 @@ isinitialized() {
 
 # Reusable generic database initialization function
 init() {
-	options='--auth-host=password --auth-local=trust --encoding=UTF8 --locale=C --no-instructions --username=postgres'
+	options='--auth-host=scram-sha-256 --auth-local=trust --encoding=UTF8 --locale-provider=builtin --locale=C.UTF-8 --no-instructions --username=postgres'
 	unparsed=''
 
 	while [ -n "${1:-}" ]; do
@@ -57,8 +57,8 @@ init() {
 
 	{
 		echo '# Allow connections from any host'
-		echo 'host    all             all             0.0.0.0/0               password'
-		echo 'host    all             all             ::/0                    password'
+		echo 'host    all             all             0.0.0.0/0               scram-sha-256'
+		echo 'host    all             all             ::/0                    scram-sha-256'
 	} >>"${initdatadir}/pg_hba.conf"
 }
 
